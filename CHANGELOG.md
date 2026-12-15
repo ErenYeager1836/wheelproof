@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-15)
 
 - PEP 517 backend `wheelproof.backend` that wraps another backend and adds
   `wheelproof.json` and a CycloneDX 1.6 SBOM (`sboms/wheelproof.cdx.json`) to

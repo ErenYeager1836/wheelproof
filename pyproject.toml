@@ -1,0 +1,54 @@
+[build-system]
+# wheelproof builds itself: the in-tree backend wraps hatchling.
+requires = ["hatchling>=1.24", "tomli>=1.1; python_version < '3.11'"]
+build-backend = "wheelproof.backend"
+backend-path = ["src"]
+
+[tool.wheelproof]
+backend = "hatchling.build"
+
+[project]
+name = "wheelproof"
+dynamic = ["version"]
+description = "Record how a Python wheel was built (source commit, build environment, toolchain) inside the wheel, and rebuild it to check."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Eren Yeager" }]
+keywords = ["reproducible-builds", "supply-chain", "sbom", "pep517", "wheel", "cyclonedx"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: System :: Software Distribution",
+]
+dependencies = ["tomli>=1.1; python_version < '3.11'"]
+
+[project.urls]
+Homepage = "https://github.com/ErenYeager1836/wheelproof"
+Issues = "https://github.com/ErenYeager1836/wheelproof/issues"
+
+[project.scripts]
+wheelproof = "wheelproof.cli:main"
+
+[tool.hatch.version]
+path = "src/wheelproof/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wheelproof"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

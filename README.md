@@ -1,6 +1,9 @@
 # wheelproof
 
 [![CI](https://github.com/ErenYeager1836/wheelproof/actions/workflows/ci.yml/badge.svg)](https://github.com/ErenYeager1836/wheelproof/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/wheelproof)](https://pypi.org/project/wheelproof/)
+[![Downloads](https://img.shields.io/pypi/dm/wheelproof)](https://pypistats.org/packages/wheelproof)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 A Python wheel says what it contains, but not where it came from or what
@@ -12,6 +15,8 @@ settings that change the output.
 
 wheelproof records those three things inside the wheel when it is built,
 and uses them to rebuild it later and compare.
+
+![Demo: a real run, recorded from docs/demo/demo.sh](docs/demo.gif)
 
 ```console
 $ wheelproof rebuild demo-1.0-py2.py3-none-any.whl
